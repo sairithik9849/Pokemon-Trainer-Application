@@ -1,0 +1,15 @@
+{
+  "name": "cs554-lab-6",
+  "type": "module",
+  "author": "Sairithik Komuravelly 20029694",
+  "scripts": {
+    "server": "cd server && npm start",
+    "client": "cd client && npm start",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "install-all": "npm i && cd server && npm install && cd ../client && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

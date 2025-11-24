@@ -1,0 +1,765 @@
+/* Bootstrap Import - Already imported in main.jsx */
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #e8eaf0 0%, #b8c4d8 100%);
+  min-height: 100vh;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Pokemon Cards - Enhanced */
+.pokemon-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 2px solid transparent !important;
+  background: #f8f9fa !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.pokemon-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #dc3545, #ff6b6b);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.pokemon-card:hover::before {
+  transform: scaleX(1);
+}
+
+.pokemon-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(220, 53, 69, 0.3) !important;
+  border-color: #dc3545 !important;
+}
+
+.pokemon-image {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pokemon-image::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.pokemon-image img {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.pokemon-card:hover .pokemon-image img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Home Page - Enhanced */
+.home-page {
+  margin-top: 2rem;
+  padding: 2rem 0;
+}
+
+.home-page .card {
+  border-radius: 20px;
+  border: none;
+  background: #f8f9fa;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.home-page h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #dc3545, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.home-page .display-6 {
+  font-size: 4rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.home-page .card.border-danger {
+  border: 2px solid #dc3545 !important;
+  transition: all 0.3s ease;
+}
+
+.home-page .card.border-danger:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(220, 53, 69, 0.2) !important;
+}
+
+/* Pokemon Icon Container */
+.pokemon-icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+  transition: transform 0.3s ease;
+}
+
+.pokemon-icon-container svg {
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 4px 8px rgba(220, 53, 69, 0.3));
+}
+
+.home-page .card:hover .pokemon-icon-container svg {
+  transform: scale(1.1) rotate(5deg);
+  filter: drop-shadow(0 6px 12px rgba(220, 53, 69, 0.5));
+}
+
+/* Animation for Pokéball icon */
+@keyframes pokeball-spin {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.home-page .card:nth-child(3) .pokemon-icon-container svg {
+  animation: pokeball-spin 3s ease-in-out infinite;
+}
+
+/* Navbar - Enhanced */
+.navbar {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: rgb(220, 53, 69) !important;
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  color: #dc3545 !important;
+  background-color: #ffffff !important;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-shadow: none;
+}
+
+.navbar-brand span {
+  color: #dc3545 !important;
+  background-color: #ffffff !important;
+  padding: 2px 4px;
+  border-radius: 4px;
+  text-shadow: none;
+  filter: none;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.1) rotate(-2deg);
+  color: #dc3545 !important;
+  background-color: #ffffff !important;
+  text-shadow: none;
+}
+
+.navbar-brand:hover span {
+  color: #dc3545 !important;
+  background-color: #ffffff !important;
+  text-shadow: none;
+  filter: none;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 700;
+  padding: 0.5rem 1rem !important;
+  margin: 0 0.25rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  color: #000000 !important;
+  background-color: #ffffff !important;
+  text-shadow: none;
+}
+
+.navbar-nav .nav-link:hover {
+  background: #ffffff !important;
+  transform: translateY(-2px);
+  color: #000000 !important;
+  text-shadow: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Trainer Manager - Enhanced */
+.trainer-manager .card {
+  transition: all 0.3s ease;
+  border-radius: 15px;
+  border: none;
+  background: #f8f9fa;
+}
+
+.trainer-manager .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+.trainer-manager .card-header {
+  border-radius: 15px 15px 0 0 !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.trainer-manager .list-group-item {
+  border-left: none;
+  border-right: none;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.trainer-manager .list-group-item:hover {
+  background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.trainer-manager .list-group-item img {
+  transition: transform 0.3s ease;
+}
+
+.trainer-manager .list-group-item:hover img {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* Selected Trainer Card */
+.border-danger.border-3 {
+  animation: pulse-border 2s infinite;
+  box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+}
+
+@keyframes pulse-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+/* Progress Bars - Enhanced */
+.progress {
+  height: 12px;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: #e9ecef;
+  overflow: hidden;
+}
+
+.progress-bar {
+  border-radius: 10px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: progress-shine 2s infinite;
+}
+
+@keyframes progress-shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Badges - Enhanced */
+.badge {
+  padding: 0.6em 0.9em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.badge.bg-info {
+  background: linear-gradient(135deg, #0a5d75, #084a5e) !important;
+  color: #ffffff !important;
+  font-weight: 800;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.badge.bg-secondary {
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-weight: 800;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Buttons - Enhanced */
+.btn {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 10px;
+  padding: 0.6rem 1.5rem;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #8b0000, #6b0000) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+  color: #ffffff !important;
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6b0000, #4b0000) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139, 0, 0, 0.5);
+  color: #ffffff !important;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+}
+
+.btn-danger:active:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #6b0000, #4b0000) !important;
+}
+
+.btn-danger:disabled {
+  background: #6c757d !important;
+  color: #000000 !important;
+  opacity: 1;
+  cursor: not-allowed;
+  text-shadow: none;
+  border-color: #6c757d !important;
+}
+
+/* Ensure all button sizes have proper contrast */
+.btn-danger.btn-sm,
+.btn-danger.btn-lg {
+  color: #ffffff !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.btn-danger.btn-sm:disabled,
+.btn-danger.btn-lg:disabled {
+  background: #6c757d !important;
+  color: #000000 !important;
+  text-shadow: none;
+  border-color: #6c757d !important;
+}
+
+.btn-outline-danger {
+  border: 2px solid #dc3545 !important;
+  color: #dc3545 !important;
+  background: transparent !important;
+  font-weight: 700;
+}
+
+.btn-outline-danger:hover {
+  background: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.btn-light {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #dee2e6 !important;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-light:hover {
+  background-color: #f8f9fa !important;
+  color: #000000 !important;
+  border-color: #dee2e6 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.home-page-btn {
+  border-color: rgb(220, 53, 69) !important;
+  border-width: 2px !important;
+}
+
+.home-page-btn:hover {
+  border-color: rgb(220, 53, 69) !important;
+}
+
+/* Pagination buttons with clear hover effects */
+.pagination-controls .btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 700;
+}
+
+.pagination-controls .btn:hover {
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4) !important;
+  background-color: rgb(220, 53, 69) !important;
+  color: #ffffff !important;
+  border-color: rgb(220, 53, 69) !important;
+}
+
+/* Catch button when enabled - matches pagination style */
+.btn-catch-enabled {
+  border-width: 1px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-catch-enabled:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4) !important;
+  background-color: rgb(220, 53, 69) !important;
+  color: #ffffff !important;
+  border-color: rgb(220, 53, 69) !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #28a745, #218838);
+  border: none;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #218838, #1e7e34);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(40, 167, 69, 0.5);
+}
+
+/* Cards - Enhanced */
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  background: #ffffff !important;
+  color: #000000 !important;
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  padding: 1.25rem 1.5rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.card-body p,
+.card-body span:not(.badge),
+.card-body div:not(.badge),
+.card-body strong,
+.card-body small {
+  color: #000000 !important;
+}
+
+.card-title {
+  color: #000000 !important;
+}
+
+/* Alerts - Enhanced */
+.alert {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 1.25rem 1.5rem;
+  font-weight: 500;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  color: #055160;
+  font-weight: 600;
+}
+
+.alert-info a {
+  color: #055160;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.alert-info a:hover {
+  color: #0c5460;
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  color: #664d03;
+  font-weight: 600;
+}
+
+.alert-warning a {
+  color: #664d03;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.alert-warning a:hover {
+  color: #856404;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+  color: #58151c;
+  font-weight: 600;
+}
+
+.alert-danger a {
+  color: #58151c;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.alert-danger a:hover {
+  color: #721c24;
+}
+
+/* List Groups - Enhanced */
+.list-group-item {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  padding: 1rem;
+  border-radius: 8px !important;
+  margin-bottom: 0.5rem;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.list-group-item * {
+  color: #000000 !important;
+}
+
+.list-group-item:hover {
+  background: #f0f0f0 !important;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: #000000 !important;
+}
+
+/* Links - Enhanced */
+a {
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Spinners - Enhanced */
+.spinner-border {
+  width: 4rem;
+  height: 4rem;
+  border-width: 0.4em;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Form Controls - Enhanced */
+.form-control {
+  border-radius: 10px;
+  border: 2px solid #dee2e6;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.form-control:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+  transform: translateY(-2px);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+/* Custom scrollbar - Enhanced */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  border-radius: 10px;
+  border: 2px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #c82333, #bd2130);
+}
+
+/* Loading animation - Enhanced */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Type badge colors - Enhanced */
+.bg-purple {
+  background: linear-gradient(135deg, #a040a0, #8b2d8b) !important;
+  color: white;
+}
+
+.bg-pink {
+  background: linear-gradient(135deg, #ee99ac, #e67e9f) !important;
+  color: white;
+}
+
+/* Image rendering for sprites */
+img[style*="pixelated"] {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Container enhancements */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .home-page h1 {
+    font-size: 2rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+
+  .pokemon-card {
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-page h1 {
+    font-size: 1.75rem;
+  }
+
+  .pokemon-image {
+    min-height: 150px;
+    padding: 1rem;
+  }
+}
